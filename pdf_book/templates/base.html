@@ -1,0 +1,84 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ឯកសារទូទៅ និង សិស្សពូកែ — PDF Book Library{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">{% trans "Skip to main content" %}</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'library:home' %}">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="{% static 'images/math-logo.jpg' %}" alt="">
+        </span>
+        <span>ឯកសារទូទៅ PDF Library</span>
+      </a>
+
+      <nav class="site-nav" aria-label="{% trans 'Primary navigation' %}">
+        <a
+          class="nav-link"
+          href="{% url 'library:home' %}"
+          {% if request.resolver_match.namespace == 'library' %}aria-current="page"{% endif %}
+        >
+          {% trans "Browse Books" %}
+        </a>
+
+        {% if user.is_authenticated and user.is_staff %}
+          <a
+            class="nav-link nav-link--portal"
+            href="{% url 'portal:dashboard' %}"
+            {% if request.resolver_match.namespace == 'portal' %}aria-current="page"{% endif %}
+          >
+            {% trans "Admin Portal" %}
+          </a>
+        {% else %}
+          <a
+            class="nav-link nav-link--portal"
+            href="{% url 'portal:login' %}"
+          >
+            {% trans "Admin Upload Login" %}
+          </a>
+        {% endif %}
+
+        <form class="language-switcher" action="{% url 'set_language' %}" method="post">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <label class="visually-hidden" for="site-language">{% trans "Language" %}</label>
+          <select id="site-language" name="language" aria-label="{% trans 'Language' %}">
+            <option value="en" {% if request.LANGUAGE_CODE == 'en' %}selected{% endif %}>English</option>
+            <option value="km" {% if request.LANGUAGE_CODE == 'km' %}selected{% endif %}>ខ្មែរ</option>
+          </select>
+        </form>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      {% if messages %}
+        <ul class="messages-list" role="status" aria-live="polite">
+          {% for message in messages %}
+            <li class="alert alert--{{ message.tags|default:'info' }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ឯកសារទូទៅ — {% trans "Digital PDF Book Library" %}</span>
+      <span>{% trans "Powered by" %} SOVANRITH KHAN</span>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/app.js' %}" defer></script>
+</body>
+</html>

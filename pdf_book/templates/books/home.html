@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Browse PDF Books" %} — FolioVault{% endblock %}
+
+{% block content %}
+<section class="hero" aria-labelledby="catalog-heading">
+  <p class="hero-eyebrow">{% trans "Digital Reading Room" %}</p>
+  <h1 id="catalog-heading">{% trans "Browse & Download PDF Books" %}</h1>
+  <p class="hero-lead">
+    {% trans "Explore curated guides, textbooks, and digital books. Preview any book right in your browser or download the PDF copy immediately." %}
+  </p>
+
+  <search>
+    <form class="search-bar" action="{% url 'library:home' %}" method="get">
+      {% if active_category %}
+        <input type="hidden" name="category" value="{{ active_category.slug }}">
+      {% endif %}
+
+      <div class="field search-bar__input-wrap">
+        <label for="library-search">{% trans "Search books" %}</label>
+        <input
+          type="search"
+          id="library-search"
+          name="q"
+          value="{{ query }}"
+          placeholder="{% trans 'Search by title, author, topic...' %}"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+        >
+      </div>
+
+      <div class="field search-bar__sort-wrap">
+        <label for="library-sort">{% trans "Sort by" %}</label>
+        <select id="library-sort" name="sort">
+          <option value="newest" {% if sort_key == 'newest' %}selected{% endif %}>{% trans "Newest added" %}</option>
+          <option value="popular" {% if sort_key == 'popular' %}selected{% endif %}>{% trans "Most downloaded" %}</option>
+          <option value="title" {% if sort_key == 'title' %}selected{% endif %}>{% trans "Title (A–Z)" %}</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary" type="submit">{% trans "Apply" %}</button>
+      {% if query or active_category or sort_key != 'newest' %}
+        <a class="btn btn-outline" href="{% url 'library:home' %}">{% trans "Reset" %}</a>
+      {% endif %}
+    </form>
+  </search>
+
+  {% if categories %}
+    <nav class="category-pills" aria-label="{% trans 'Filter by category' %}">
+      <a
+        class="pill {% if not active_category %}pill--active{% endif %}"
+        href="{% url 'library:home' %}{% if query or sort_key != 'newest' %}?q={{ query|urlencode }}&amp;sort={{ sort_key|urlencode }}{% endif %}"
+      >
+        {% trans "All Books" %} ({{ total_published }})
+      </a>
+      {% for cat in categories %}
+        <a
+          class="pill {% if active_category and active_category.pk == cat.pk %}pill--active{% endif %}"
+          href="?category={{ cat.slug|urlencode }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}{% if sort_key != 'newest' %}&amp;sort={{ sort_key|urlencode }}{% endif %}"
+        >
+          {{ cat.name }} ({{ cat.book_count }})
+        </a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+</section>
+
+<div class="catalog-toolbar">
+  <span>
+    {% blocktrans with count=page_obj.paginator.count %}Showing {{ count }} books{% endblocktrans %}
+    {% if active_category %}{% trans "in" %} <strong>{{ active_category.name }}</strong>{% endif %}
+    {% if query %}{% trans "matching" %} &ldquo;{{ query }}&rdquo;{% endif %}
+  </span>
+  {% if page_obj.paginator.num_pages > 1 %}
+    <span>{% blocktrans with current=page_obj.number total=page_obj.paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktrans %}</span>
+  {% endif %}
+</div>
+
+{% if books %}
+  <div class="book-grid">
+    {% for book in books %}
+      <article class="book-card">
+        {% if book.cover_image %}
+          <img src="{{ book.cover_image.url }}" alt="{% blocktrans with title=book.title %}Cover of {{ title }}{% endblocktrans %}">
+        {% else %}
+          <div class="media book-card__cover book-cover-fallback" aria-hidden="true">
+            <span class="book-cover-fallback__badge">{% trans "PDF BOOK" %}</span>
+            <span class="book-cover-fallback__title">{{ book.title }}</span>
+            <span class="book-cover-fallback__author">{{ book.author }}</span>
+          </div>
+        {% endif %}
+
+        <header class="book-card__header">
+          {% if book.category %}
+            <span class="book-card__category">{{ book.category.name }}</span>
+          {% endif %}
+          <h2 class="book-card__title">
+            <a href="{{ book.get_absolute_url }}">{{ book.title }}</a>
+          </h2>
+          <p class="book-card__author">{% trans "by" %} {{ book.author }}</p>
+        </header>
+
+        <div class="book-card__content">
+          <p class="book-card__desc">
+            {% if book.description %}
+              {{ book.description }}
+            {% else %}
+              {% trans "Available for online preview and instant PDF download." %}
+            {% endif %}
+          </p>
+          <div class="book-card__meta">
+            <span>{{ book.file_size_display }}</span>
+            {% if book.page_count %}
+              <span>&middot; {{ book.page_count }} {% trans "pages" %}</span>
+            {% endif %}
+            <span>&middot; {{ book.download_count }} {% trans "downloads" %}</span>
+          </div>
+        </div>
+
+        <footer class="book-card__footer">
+          <a class="btn btn-outline btn-sm" href="{{ book.get_absolute_url }}">
+            {% trans "Check & Preview" %}
+          </a>
+          <a
+            class="btn btn-primary btn-sm"
+            href="{% url 'library:book_download' book.slug %}"
+            download="{{ book.pdf_filename }}"
+          >
+            {% trans "Download PDF" %}
+          </a>
+        </footer>
+      </article>
+    {% endfor %}
+  </div>
+
+  {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="pagination" aria-label="{% trans 'Catalog pagination' %}">
+      {% if page_obj.has_previous %}
+        <a
+          class="btn btn-outline btn-sm"
+          href="?page={{ page_obj.previous_page_number }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}{% if active_category %}&amp;category={{ active_category.slug|urlencode }}{% endif %}{% if sort_key != 'newest' %}&amp;sort={{ sort_key|urlencode }}{% endif %}"
+        >
+          {% trans "Previous" %}
+        </a>
+      {% endif %}
+
+      <span class="pill">{% blocktrans with current=page_obj.number total=page_obj.paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktrans %}</span>
+
+      {% if page_obj.has_next %}
+        <a
+          class="btn btn-outline btn-sm"
+          href="?page={{ page_obj.next_page_number }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}{% if active_category %}&amp;category={{ active_category.slug|urlencode }}{% endif %}{% if sort_key != 'newest' %}&amp;sort={{ sort_key|urlencode }}{% endif %}"
+        >
+          {% trans "Next" %}
+        </a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <div class="empty-state">
+    <h2>{% trans "No PDF books found" %}</h2>
+    <p>
+      {% if query or active_category %}
+        {% trans "Try clearing your search or choosing another category." %}
+      {% else %}
+        {% trans "No books have been published yet. Administrators can upload PDF books from the Admin Portal." %}
+      {% endif %}
+    </p>
+    {% if query or active_category %}
+      <a class="btn btn-primary" href="{% url 'library:home' %}">{% trans "Show all books" %}</a>
+    {% elif user.is_authenticated and user.is_staff %}
+      <a class="btn btn-primary" href="{% url 'portal:upload' %}">{% trans "Upload first PDF book" %}</a>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,172 @@
+{% extends "portal/base_portal.html" %}
+{% load i18n %}
+
+{% block title %}{{ page_title }} — FolioVault Admin{% endblock %}
+
+{% block portal_content %}
+<section class="panel" style="max-inline-size: 760px; margin-inline: auto;" aria-labelledby="form-heading">
+  <p class="hero-eyebrow">{% if is_edit %}{% trans "Edit Existing Book" %}{% else %}{% trans "New PDF Upload" %}{% endif %}</p>
+  <h1 id="form-heading" style="margin-block-start: 0; font-family: var(--font-serif);">{{ page_title }}</h1>
+
+  {% if form.errors %}
+    <div class="error-summary" role="alert" style="margin-block-end: 1.5rem;">
+      <h2>{% trans "Please fix the following issues before saving:" %}</h2>
+      <ul>
+        {% for field in form %}
+          {% for error in field.errors %}
+            <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+          {% endfor %}
+        {% endfor %}
+        {% for error in form.non_field_errors %}
+          <li>{{ error }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form
+    id="book-upload-form"
+    class="form-stack"
+    method="post"
+    enctype="multipart/form-data"
+    aria-labelledby="form-heading"
+  >
+    {% csrf_token %}
+
+    <div class="field-row-2">
+      <div class="field">
+        <label for="{{ form.title.id_for_label }}">
+          {{ form.title.label }} <span aria-hidden="true">*</span>
+        </label>
+        {{ form.title }}
+        {% if form.title.errors %}
+          <div class="field-error">{{ form.title.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.author.id_for_label }}">
+          {{ form.author.label }} <span aria-hidden="true">*</span>
+        </label>
+        {{ form.author }}
+        {% if form.author.errors %}
+          <div class="field-error">{{ form.author.errors }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="field-row-2">
+      <div class="field">
+        <label for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>
+        {{ form.category }}
+        {% if form.category.errors %}
+          <div class="field-error">{{ form.category.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.new_category.id_for_label }}">{{ form.new_category.label }}</label>
+        {{ form.new_category }}
+        <span id="new-category-help" class="field-hint">{{ form.new_category.help_text }}</span>
+        {% if form.new_category.errors %}
+          <div class="field-error">{{ form.new_category.errors }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="field-row-2">
+      <div class="field">
+        <label for="{{ form.published_year.id_for_label }}">{{ form.published_year.label }}</label>
+        {{ form.published_year }}
+        {% if form.published_year.errors %}
+          <div class="field-error">{{ form.published_year.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.page_count.id_for_label }}">{{ form.page_count.label }}</label>
+        {{ form.page_count }}
+        {% if form.page_count.errors %}
+          <div class="field-error">{{ form.page_count.errors }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+      {{ form.description }}
+      {% if form.description.errors %}
+        <div class="field-error">{{ form.description.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="field">
+      <label for="{{ form.pdf_file.id_for_label }}">
+        {{ form.pdf_file.label }}{% if not is_edit %} <span aria-hidden="true">*</span>{% endif %}
+      </label>
+      <div
+        id="pdf-dropzone"
+        class="dropzone"
+        data-pdf-type-error="{% trans 'Please choose a valid .pdf file.' %}"
+        data-pdf-size-error="{% trans 'PDF file must be 100 MB or smaller.' %}"
+        data-file-selected-label="{% trans 'Selected:' %}"
+      >
+        <strong>{% trans "Drop your PDF file here or choose from your computer" %}</strong>
+        <div class="field-hint">{{ form.pdf_file.help_text }}</div>
+        {% if is_edit and book.pdf_file %}
+          <div class="field-hint" style="margin-block-start: 0.4rem;">
+            {% trans "Current file:" %} <a href="{% url 'library:book_preview' book.slug %}" target="_blank" rel="noopener">{{ book.pdf_filename }}</a> ({{ book.file_size_display }})
+          </div>
+        {% endif %}
+        {{ form.pdf_file }}
+        <p id="pdf-file-status" class="dropzone__status" aria-live="polite"></p>
+      </div>
+      {% if form.pdf_file.errors %}
+        <div class="field-error">{{ form.pdf_file.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="field">
+      <label for="{{ form.cover_image.id_for_label }}">
+        {{ form.cover_image.label }}{% if form.cover_image.field.required %} <span aria-hidden="true">*</span>{% endif %}
+      </label>
+      <div
+        id="cover-dropzone"
+        class="dropzone"
+        data-image-type-error="{% trans 'Choose a PNG, JPG, or WebP cover image.' %}"
+        data-image-size-error="{% trans 'Cover image must be 10 MB or smaller.' %}"
+        data-file-selected-label="{% trans 'Selected:' %}"
+      >
+        <strong>{% trans "Choose a cover image or drop it here" %}</strong>
+        <div class="field-hint">{{ form.cover_image.help_text }}</div>
+        {{ form.cover_image }}
+        <p id="cover-file-status" class="dropzone__status" aria-live="polite"></p>
+      </div>
+      {% if is_edit and book.cover_image %}
+        <img id="cover-image-preview" class="detail-cover cover-image-preview" src="{{ book.cover_image.url }}" alt="Current cover of {{ book.title }}">
+      {% else %}
+        <img id="cover-image-preview" class="detail-cover cover-image-preview" alt="Selected cover preview" style="display: none;">
+      {% endif %}
+      {% if form.cover_image.errors %}
+        <div class="field-error">{{ form.cover_image.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="checkbox-row">
+      {{ form.is_published }}
+      <label for="{{ form.is_published.id_for_label }}">{{ form.is_published.label }}</label>
+    </div>
+
+    <div class="detail-actions">
+      <button
+        class="btn btn-primary"
+        type="submit"
+        data-submitting-label="{% if is_edit %}{% trans 'Updating Book...' %}{% else %}{% trans 'Uploading PDF...' %}{% endif %}"
+      >
+        {% if is_edit %}{% trans "Save Changes" %}{% else %}{% trans "Upload PDF Book" %}{% endif %}
+      </button>
+      <a class="btn btn-outline" href="{% url 'portal:dashboard' %}">{% trans "Cancel" %}</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

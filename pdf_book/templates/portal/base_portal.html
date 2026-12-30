@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<nav class="portal-bar" aria-label="{% trans 'Admin portal navigation' %}">
+  <div class="portal-bar__links">
+    <a
+      class="nav-link"
+      href="{% url 'portal:dashboard' %}"
+      {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}
+    >
+      {% trans "Dashboard" %}
+    </a>
+    <a
+      class="nav-link"
+      href="{% url 'portal:upload' %}"
+      {% if request.resolver_match.url_name == 'upload' %}aria-current="page"{% endif %}
+    >
+      {% trans "Upload PDF" %}
+    </a>
+    <a
+      class="nav-link"
+      href="{% url 'portal:categories' %}"
+      {% if request.resolver_match.url_name == 'categories' %}aria-current="page"{% endif %}
+    >
+      {% trans "Categories" %}
+    </a>
+    <a class="nav-link" href="{% url 'library:home' %}">{% trans "Public Website" %}</a>
+  </div>
+
+  <div class="portal-bar__links">
+    <span class="field-hint" style="align-self: center;">{% trans "Signed in as" %} <strong>{{ user.username }}</strong></span>
+    <form action="{% url 'portal:logout' %}" method="post">
+      {% csrf_token %}
+      <button class="btn btn-outline btn-sm" type="submit">{% trans "Sign out" %}</button>
+    </form>
+  </div>
+</nav>
+
+{% block portal_content %}{% endblock %}
+{% endblock %}

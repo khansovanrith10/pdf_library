@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% blocktrans with title=book.title %}{{ title }} — PDF Book Library{% endblocktrans %}{% endblock %}
+
+{% block content %}
+<p class="breadcrumb">
+  <a href="{% url 'library:home' %}">{% trans "All Books" %}</a>
+  {% if book.category %}
+    &rsaquo;
+    <a href="{% url 'library:home' %}?category={{ book.category.slug|urlencode }}">{{ book.category.name }}</a>
+  {% endif %}
+  &rsaquo; <span>{{ book.title }}</span>
+</p>
+
+{% if not book.is_published %}
+  <p class="alert alert--info">
+    <strong>{% trans "Draft preview:" %}</strong> {% trans "This book is currently hidden from public visitors. Only staff users can see it." %}
+  </p>
+{% endif %}
+
+<section class="detail-layout" aria-labelledby="book-title">
+  <div>
+    {% if book.cover_image %}
+      <img class="detail-cover" src="{{ book.cover_image.url }}" alt="{% blocktrans with title=book.title %}Cover of {{ title }}{% endblocktrans %}">
+    {% else %}
+      <div class="detail-cover book-cover-fallback" aria-hidden="true">
+        <span class="book-cover-fallback__badge">{% trans "PDF BOOK" %}</span>
+        <span class="book-cover-fallback__title">{{ book.title }}</span>
+        <span class="book-cover-fallback__author">{{ book.author }}</span>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="detail-info">
+    {% if book.category %}
+      <span class="book-card__category">{{ book.category.name }}</span>
+    {% endif %}
+    <h1 id="book-title">{{ book.title }}</h1>
+    <p class="detail-author">{% trans "by" %} {{ book.author }}</p>
+
+    <dl class="meta-grid">
+      <div class="meta-item">
+        <dt>{% trans "File Size" %}</dt>
+        <dd>{{ book.file_size_display }}</dd>
+      </div>
+      <div class="meta-item">
+        <dt>{% trans "Pages" %}</dt>
+        <dd>{{ book.page_count|default:"—" }}</dd>
+      </div>
+      <div class="meta-item">
+        <dt>{% trans "Published Year" %}</dt>
+        <dd>{{ book.published_year|default:"—" }}</dd>
+      </div>
+      <div class="meta-item">
+        <dt>{% trans "Downloads" %}</dt>
+        <dd>{{ book.download_count }}</dd>
+      </div>
+    </dl>
+
+    {% if book.description %}
+      <p>{{ book.description|linebreaksbr }}</p>
+    {% else %}
+      <p>{% trans "No description provided. You can preview the PDF document below or download it directly." %}</p>
+    {% endif %}
+
+    <div class="detail-actions">
+      <a
+        class="btn btn-primary"
+        href="{% url 'library:book_download' book.slug %}"
+        download="{{ book.pdf_filename }}"
+      >
+        {% trans "Download PDF" %} ({{ book.file_size_display }})
+      </a>
+      <a
+        class="btn btn-outline"
+        href="{% url 'library:book_preview' book.slug %}"
+        target="_blank"
+        rel="noopener"
+      >
+        {% trans "Open PDF in New Tab" %}
+      </a>
+      {% if user.is_authenticated and user.is_staff %}
+        <a class="btn btn-outline" href="{% url 'portal:edit' book.pk %}">
+          {% trans "Edit in Admin Portal" %}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="pdf-viewer-section" aria-labelledby="preview-heading">
+  <div class="pdf-viewer-header">
+    <h2 id="preview-heading">{% trans "Online PDF Preview" %}</h2>
+    <a class="btn btn-outline btn-sm" href="{% url 'library:book_download' book.slug %}" download="{{ book.pdf_filename }}">
+      {% trans "Download Copy" %}
+    </a>
+  </div>
+  <iframe
+    class="pdf-frame"
+    src="{% url 'library:book_preview' book.slug %}"
+    title="{% blocktrans with title=book.title %}PDF preview of {{ title }}{% endblocktrans %}"
+  ></iframe>
+  <p class="field-hint">
+    {% trans "If your browser does not display the embedded PDF viewer, use" %}
+    <a href="{% url 'library:book_preview' book.slug %}" target="_blank" rel="noopener">{% trans "Open PDF in New Tab" %}</a>
+    {% trans "or" %} <a href="{% url 'library:book_download' book.slug %}" download="{{ book.pdf_filename }}">{% trans "Download PDF" %}</a>.
+  </p>
+</section>
+
+{% if related_books %}
+  <section style="margin-block-start: 2.5rem;" aria-labelledby="related-heading">
+    <h2 id="related-heading">{% trans "More in" %} {{ book.category.name }}</h2>
+    <div class="book-grid">
+      {% for related in related_books %}
+        <article class="book-card">
+          {% if related.cover_image %}
+            <img src="{{ related.cover_image.url }}" alt="{% blocktrans with title=related.title %}Cover of {{ title }}{% endblocktrans %}">
+          {% else %}
+            <div class="media book-card__cover book-cover-fallback" aria-hidden="true">
+              <span class="book-cover-fallback__badge">{% trans "PDF BOOK" %}</span>
+              <span class="book-cover-fallback__title">{{ related.title }}</span>
+              <span class="book-cover-fallback__author">{{ related.author }}</span>
+            </div>
+          {% endif %}
+          <header class="book-card__header">
+            <h3 class="book-card__title">
+              <a href="{{ related.get_absolute_url }}">{{ related.title }}</a>
+            </h3>
+            <p class="book-card__author">{% trans "by" %} {{ related.author }}</p>
+          </header>
+          <div class="book-card__content">
+            <div class="book-card__meta">
+              <span>{{ related.file_size_display }}</span>
+              <span>&middot; {{ related.download_count }} {% trans "downloads" %}</span>
+            </div>
+          </div>
+          <footer class="book-card__footer">
+            <a class="btn btn-outline btn-sm" href="{{ related.get_absolute_url }}">{% trans "Check & Preview" %}</a>
+            <a class="btn btn-primary btn-sm" href="{% url 'library:book_download' related.slug %}" download="{{ related.pdf_filename }}">{% trans "Download" %}</a>
+          </footer>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+{% endblock %}

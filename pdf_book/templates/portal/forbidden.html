@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Staff Access Required" %} — FolioVault{% endblock %}
+
+{% block content %}
+<section class="panel form-narrow" aria-labelledby="forbidden-heading">
+  <h1 id="forbidden-heading" style="margin-block-start: 0;">{% trans "Staff Access Required" %}</h1>
+  <p>
+    {% blocktrans with username=user.username %}Your account ({{ username }}) is signed in, but it does not have staff permissions required to upload or manage PDF books.{% endblocktrans %}
+  </p>
+  <div class="detail-actions">
+    <a class="btn btn-primary" href="{% url 'library:home' %}">{% trans "Back to Public Library" %}</a>
+    <form action="{% url 'portal:logout' %}" method="post">
+      {% csrf_token %}
+      <button class="btn btn-outline" type="submit">{% trans "Sign out" %}</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

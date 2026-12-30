@@ -1,0 +1,543 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: km\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Skip to main content"
+msgstr "រំលងទៅមាតិកាចម្បង"
+
+msgid "Primary navigation"
+msgstr "ម៉ឺនុយចម្បង"
+
+msgid "Browse Books"
+msgstr "រកមើលសៀវភៅ"
+
+msgid "Admin Portal"
+msgstr "ផ្ទាំងគ្រប់គ្រង"
+
+msgid "Admin Upload Login"
+msgstr "ចូលផ្ទាំងគ្រប់គ្រង"
+
+msgid "Language"
+msgstr "ភាសា"
+
+msgid "Powered by"
+msgstr "ដំណើរការដោយ"
+
+msgid "Digital PDF Book Library"
+msgstr "បណ្ណាល័យសៀវភៅ PDF ឌីជីថល"
+
+msgid "Admin portal navigation"
+msgstr "ម៉ឺនុយផ្ទាំងគ្រប់គ្រង"
+
+msgid "Dashboard"
+msgstr "ផ្ទាំងគ្រប់គ្រង"
+
+msgid "Upload PDF"
+msgstr "បញ្ចូល PDF"
+
+msgid "Categories"
+msgstr "ប្រភេទ"
+
+msgid "Public Website"
+msgstr "គេហទំព័រសាធារណៈ"
+
+msgid "Signed in as"
+msgstr "បានចូលជា"
+
+msgid "Sign out"
+msgstr "ចាកចេញ"
+
+msgid "Browse PDF Books"
+msgstr "រកមើលសៀវភៅ PDF"
+
+msgid "Digital Reading Room"
+msgstr "បណ្ណាល័យអានឌីជីថល"
+
+msgid "Browse & Download PDF Books"
+msgstr "រកមើល និងទាញយកសៀវភៅ PDF"
+
+msgid "Explore curated guides, textbooks, and digital books. Preview any book right in your browser or download the PDF copy immediately."
+msgstr "ស្វែងរកសៀវភៅណែនាំ សៀវភៅសិក្សា និងសៀវភៅឌីជីថល។ មើលសៀវភៅក្នុងកម្មវិធីរុករករបស់អ្នក ឬទាញយកឯកសារ PDF ភ្លាមៗ។"
+
+msgid "Search books"
+msgstr "ស្វែងរកសៀវភៅ"
+
+msgid "Search by title, author, topic..."
+msgstr "ស្វែងរកតាមចំណងជើង អ្នកនិពន្ធ ឬប្រធានបទ..."
+
+msgid "Sort by"
+msgstr "តម្រៀបតាម"
+
+msgid "Newest added"
+msgstr "បន្ថែមថ្មីៗ"
+
+msgid "Most downloaded"
+msgstr "ទាញយកច្រើនបំផុត"
+
+msgid "Title (A–Z)"
+msgstr "ចំណងជើង (ក–អ)"
+
+msgid "Apply"
+msgstr "អនុវត្ត"
+
+msgid "Reset"
+msgstr "កំណត់ឡើងវិញ"
+
+msgid "Filter by category"
+msgstr "ត្រងតាមប្រភេទ"
+
+msgid "All Books"
+msgstr "សៀវភៅទាំងអស់"
+
+msgid "Showing %(count)s books"
+msgstr "កំពុងបង្ហាញសៀវភៅចំនួន %(count)s"
+
+msgid "in"
+msgstr "ក្នុង"
+
+msgid "matching"
+msgstr "ដែលត្រូវនឹង"
+
+msgid "Page %(current)s of %(total)s"
+msgstr "ទំព័រ %(current)s ក្នុងចំណោម %(total)s"
+
+msgid "Cover of %(title)s"
+msgstr "គម្របសៀវភៅ %(title)s"
+
+msgid "PDF BOOK"
+msgstr "សៀវភៅ PDF"
+
+msgid "by"
+msgstr "ដោយ"
+
+msgid "Available for online preview and instant PDF download."
+msgstr "អាចមើលតាមអ៊ីនធឺណិត និងទាញយកជា PDF បានភ្លាមៗ។"
+
+msgid "pages"
+msgstr "ទំព័រ"
+
+msgid "downloads"
+msgstr "ដង"
+
+msgid "Check & Preview"
+msgstr "ពិនិត្យ និងមើលជាមុន"
+
+msgid "Download PDF"
+msgstr "ទាញយក PDF"
+
+msgid "Catalog pagination"
+msgstr "ការបែងចែកទំព័រកាតាឡុក"
+
+msgid "Dashboard pagination"
+msgstr "ការបែងចែកទំព័រផ្ទាំងគ្រប់គ្រង"
+
+msgid "Previous"
+msgstr "មុន"
+
+msgid "Next"
+msgstr "បន្ទាប់"
+
+msgid "No PDF books found"
+msgstr "រកមិនឃើញសៀវភៅ PDF"
+
+msgid "Try clearing your search or choosing another category."
+msgstr "សូមលុបពាក្យស្វែងរក ឬជ្រើសរើសប្រភេទផ្សេង។"
+
+msgid "No books have been published yet. Administrators can upload PDF books from the Admin Portal."
+msgstr "មិនទាន់មានសៀវភៅត្រូវបានផ្សព្វផ្សាយទេ។ អ្នកគ្រប់គ្រងអាចបញ្ចូលសៀវភៅ PDF តាមផ្ទាំងគ្រប់គ្រង។"
+
+msgid "Show all books"
+msgstr "បង្ហាញសៀវភៅទាំងអស់"
+
+msgid "Upload first PDF book"
+msgstr "បញ្ចូលសៀវភៅ PDF ដំបូង"
+
+msgid "%(title)s — PDF Book Library"
+msgstr "%(title)s — បណ្ណាល័យសៀវភៅ PDF"
+
+msgid "Draft preview:"
+msgstr "មើលសេចក្ដីព្រាង៖"
+
+msgid "This book is currently hidden from public visitors. Only staff users can see it."
+msgstr "សៀវភៅនេះត្រូវបានលាក់ពីអ្នកទស្សនាសាធារណៈ។ មានតែបុគ្គលិកប៉ុណ្ណោះដែលអាចមើលឃើញ។"
+
+msgid "File Size"
+msgstr "ទំហំឯកសារ"
+
+msgid "Pages"
+msgstr "ទំព័រ"
+
+msgid "Published Year"
+msgstr "ឆ្នាំបោះពុម្ព"
+
+msgid "Downloads"
+msgstr "ចំនួនទាញយក"
+
+msgid "No description provided. You can preview the PDF document below or download it directly."
+msgstr "មិនមានការពិពណ៌នាទេ។ អ្នកអាចមើលឯកសារ PDF ខាងក្រោម ឬទាញយកដោយផ្ទាល់។"
+
+msgid "Open PDF in New Tab"
+msgstr "បើក PDF ក្នុងផ្ទាំងថ្មី"
+
+msgid "Edit in Admin Portal"
+msgstr "កែសម្រួលក្នុងផ្ទាំងគ្រប់គ្រង"
+
+msgid "Online PDF Preview"
+msgstr "មើល PDF តាមអ៊ីនធឺណិត"
+
+msgid "Download Copy"
+msgstr "ទាញយកច្បាប់ចម្លង"
+
+msgid "PDF preview of %(title)s"
+msgstr "មើល PDF របស់ %(title)s"
+
+msgid "If your browser does not display the embedded PDF viewer, use"
+msgstr "ប្រសិនបើកម្មវិធីរុករកមិនបង្ហាញ PDF សូមប្រើ"
+
+msgid "or"
+msgstr "ឬ"
+
+msgid "More in"
+msgstr "បន្ថែមក្នុង"
+
+msgid "Download"
+msgstr "ទាញយក"
+
+msgid "Admin Portal Sign In"
+msgstr "ចូលផ្ទាំងគ្រប់គ្រង"
+
+msgid "Admin Upload Interface"
+msgstr "ប្រព័ន្ធបញ្ចូលសៀវភៅសម្រាប់អ្នកគ្រប់គ្រង"
+
+msgid "Sign in to Manage PDF Books"
+msgstr "ចូលដើម្បីគ្រប់គ្រងសៀវភៅ PDF"
+
+msgid "Use a staff or superuser account to upload, edit, and publish PDF books."
+msgstr "ប្រើគណនីបុគ្គលិក ឬអ្នកគ្រប់គ្រងជាន់ខ្ពស់ ដើម្បីបញ្ចូល កែសម្រួល និងផ្សព្វផ្សាយសៀវភៅ PDF។"
+
+msgid "Sign in failed"
+msgstr "ការចូលបានបរាជ័យ"
+
+msgid "Username"
+msgstr "ឈ្មោះអ្នកប្រើ"
+
+msgid "Password"
+msgstr "ពាក្យសម្ងាត់"
+
+msgid "Show password"
+msgstr "បង្ហាញពាក្យសម្ងាត់"
+
+msgid "Hide password"
+msgstr "លាក់ពាក្យសម្ងាត់"
+
+msgid "Show"
+msgstr "បង្ហាញ"
+
+msgid "Hide"
+msgstr "លាក់"
+
+msgid "Sign in to Admin Portal"
+msgstr "ចូលទៅផ្ទាំងគ្រប់គ្រង"
+
+msgid "Staff Access Required"
+msgstr "ត្រូវការសិទ្ធិបុគ្គលិក"
+
+msgid "Your account (%(username)s) is signed in, but it does not have staff permissions required to upload or manage PDF books."
+msgstr "គណនី %(username)s របស់អ្នកបានចូលហើយ ប៉ុន្តែមិនមានសិទ្ធិបុគ្គលិកសម្រាប់បញ្ចូល ឬគ្រប់គ្រងសៀវភៅ PDF ទេ។"
+
+msgid "Back to Public Library"
+msgstr "ត្រឡប់ទៅបណ្ណាល័យសាធារណៈ"
+
+msgid "Admin Dashboard"
+msgstr "ផ្ទាំងគ្រប់គ្រងអ្នកគ្រប់គ្រង"
+
+msgid "PDF Book Admin Dashboard"
+msgstr "ផ្ទាំងគ្រប់គ្រងសៀវភៅ PDF"
+
+msgid "Upload new PDF books, manage visibility, and track reader downloads."
+msgstr "បញ្ចូលសៀវភៅ PDF ថ្មី គ្រប់គ្រងការបង្ហាញ និងតាមដានចំនួនទាញយក។"
+
+msgid "Upload New PDF Book"
+msgstr "បញ្ចូលសៀវភៅ PDF ថ្មី"
+
+msgid "Library statistics"
+msgstr "ស្ថិតិបណ្ណាល័យ"
+
+msgid "Total Books"
+msgstr "សៀវភៅសរុប"
+
+msgid "Published"
+msgstr "បានផ្សព្វផ្សាយ"
+
+msgid "Drafts"
+msgstr "សេចក្ដីព្រាង"
+
+msgid "Total Downloads"
+msgstr "ចំនួនទាញយកសរុប"
+
+msgid "PDF Storage"
+msgstr "ទំហំផ្ទុក PDF"
+
+msgid "Filter uploaded books"
+msgstr "ត្រងសៀវភៅដែលបានបញ្ចូល"
+
+msgid "Search uploaded books"
+msgstr "ស្វែងរកសៀវភៅដែលបានបញ្ចូល"
+
+msgid "Title, author, or category..."
+msgstr "ចំណងជើង អ្នកនិពន្ធ ឬប្រភេទ..."
+
+msgid "Status"
+msgstr "ស្ថានភាព"
+
+msgid "All statuses"
+msgstr "គ្រប់ស្ថានភាព"
+
+msgid "All categories"
+msgstr "គ្រប់ប្រភេទ"
+
+msgid "Filter"
+msgstr "ត្រង"
+
+msgid "Uploaded PDF Books"
+msgstr "សៀវភៅ PDF ដែលបានបញ្ចូល"
+
+msgid "Title"
+msgstr "ចំណងជើង"
+
+msgid "Author"
+msgstr "អ្នកនិពន្ធ"
+
+msgid "Category"
+msgstr "ប្រភេទ"
+
+msgid "Actions"
+msgstr "សកម្មភាព"
+
+msgid "Uncategorized"
+msgstr "មិនមានប្រភេទ"
+
+msgid "Draft"
+msgstr "សេចក្ដីព្រាង"
+
+msgid "Edit"
+msgstr "កែសម្រួល"
+
+msgid "Unpublish"
+msgstr "ដកការផ្សព្វផ្សាយ"
+
+msgid "Publish"
+msgstr "ផ្សព្វផ្សាយ"
+
+msgid "Delete"
+msgstr "លុប"
+
+msgid "No PDF books match your filters"
+msgstr "គ្មានសៀវភៅ PDF ត្រូវនឹងលក្ខខណ្ឌត្រងទេ"
+
+msgid "Upload your first PDF book to make it available for reading and downloading."
+msgstr "បញ្ចូលសៀវភៅ PDF ដំបូង ដើម្បីឱ្យអ្នកអានអាចមើល និងទាញយកបាន។"
+
+msgid "Upload PDF Book"
+msgstr "បញ្ចូលសៀវភៅ PDF"
+
+msgid "Delete PDF book?"
+msgstr "លុបសៀវភៅ PDF?"
+
+msgid "This will permanently remove"
+msgstr "វានឹងលុបចេញជាអចិន្ត្រៃយ៍"
+
+msgid "this book"
+msgstr "សៀវភៅនេះ"
+
+msgid "and its stored PDF file. This action cannot be undone."
+msgstr "និងឯកសារ PDF របស់វា។ សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។"
+
+msgid "Cancel"
+msgstr "បោះបង់"
+
+msgid "Delete permanently"
+msgstr "លុបជាអចិន្ត្រៃយ៍"
+
+msgid "Manage Categories"
+msgstr "គ្រប់គ្រងប្រភេទ"
+
+msgid "Add Category"
+msgstr "បន្ថែមប្រភេទ"
+
+msgid "Category Name"
+msgstr "ឈ្មោះប្រភេទ"
+
+msgid "Description"
+msgstr "ការពិពណ៌នា"
+
+msgid "Create Category"
+msgstr "បង្កើតប្រភេទ"
+
+msgid "Existing Categories"
+msgstr "ប្រភេទដែលមានស្រាប់"
+
+msgid "Book Categories"
+msgstr "ប្រភេទសៀវភៅ"
+
+msgid "Name"
+msgstr "ឈ្មោះ"
+
+msgid "Books"
+msgstr "សៀវភៅ"
+
+msgid "Action"
+msgstr "សកម្មភាព"
+
+msgid "No categories yet. Create one using the form or while uploading a PDF book."
+msgstr "មិនទាន់មានប្រភេទទេ។ បង្កើតប្រភេទដោយប្រើទម្រង់នេះ ឬពេលបញ្ចូលសៀវភៅ PDF។"
+
+msgid "Delete category?"
+msgstr "លុបប្រភេទ?"
+
+msgid "Delete category"
+msgstr "លុបប្រភេទ"
+
+msgid "this category"
+msgstr "ប្រភេទនេះ"
+
+msgid "Books currently in this category will remain available as Uncategorized."
+msgstr "សៀវភៅក្នុងប្រភេទនេះនឹងនៅតែមាន ហើយត្រូវបានដាក់ជាមិនមានប្រភេទ។"
+
+msgid "Edit Existing Book"
+msgstr "កែសម្រួលសៀវភៅដែលមានស្រាប់"
+
+msgid "New PDF Upload"
+msgstr "បញ្ចូល PDF ថ្មី"
+
+msgid "Please fix the following issues before saving:"
+msgstr "សូមកែបញ្ហាខាងក្រោមមុនពេលរក្សាទុក៖"
+
+msgid "Drop your PDF file here or choose from your computer"
+msgstr "ទម្លាក់ឯកសារ PDF នៅទីនេះ ឬជ្រើសរើសពីកុំព្យូទ័ររបស់អ្នក"
+
+msgid "Current file:"
+msgstr "ឯកសារបច្ចុប្បន្ន៖"
+
+msgid "Choose a cover image or drop it here"
+msgstr "ជ្រើសរើសរូបភាពគម្រប ឬទម្លាក់វានៅទីនេះ"
+
+msgid "Please choose a valid .pdf file."
+msgstr "សូមជ្រើសរើសឯកសារ .pdf ត្រឹមត្រូវ។"
+
+msgid "PDF file must be 100 MB or smaller."
+msgstr "ឯកសារ PDF ត្រូវមានទំហំមិនលើស 100 MB។"
+
+msgid "Choose a PNG, JPG, or WebP cover image."
+msgstr "សូមជ្រើសរើសរូបភាពគម្របប្រភេទ PNG, JPG ឬ WebP។"
+
+msgid "Cover image must be 10 MB or smaller."
+msgstr "រូបភាពគម្របត្រូវមានទំហំមិនលើស 10 MB។"
+
+msgid "Selected:"
+msgstr "បានជ្រើសរើស៖"
+
+msgid "Updating Book..."
+msgstr "កំពុងធ្វើបច្ចុប្បន្នភាពសៀវភៅ..."
+
+msgid "Uploading PDF..."
+msgstr "កំពុងបញ្ចូល PDF..."
+
+msgid "Save Changes"
+msgstr "រក្សាទុកការផ្លាស់ប្ដូរ"
+
+msgid "Only .pdf files are allowed."
+msgstr "អនុញ្ញាតតែឯកសារ .pdf ប៉ុណ្ណោះ។"
+
+msgid "PDF file size must not exceed 100 MB."
+msgstr "ទំហំឯកសារ PDF មិនត្រូវលើស 100 MB ទេ។"
+
+msgid "The uploaded file does not appear to be a valid PDF document."
+msgstr "ឯកសារដែលបានបញ្ចូលមិនមែនជាឯកសារ PDF ត្រឹមត្រូវទេ។"
+
+msgid "Cover image size must not exceed 10 MB."
+msgstr "ទំហំរូបភាពគម្របមិនត្រូវលើស 10 MB ទេ។"
+
+msgid "Or create a new category"
+msgstr "ឬបង្កើតប្រភេទថ្មី"
+
+msgid "Optional. Leave blank to use the selected category above."
+msgstr "មិនបាច់បំពេញក៏បាន។ ទុកទទេដើម្បីប្រើប្រភេទដែលបានជ្រើសខាងលើ។"
+
+msgid "e.g., Clean Architecture"
+msgstr "ឧ. Clean Architecture"
+
+msgid "e.g., Robert C. Martin"
+msgstr "ឧ. Robert C. Martin"
+
+msgid "Brief summary of what readers will learn from this PDF book..."
+msgstr "សេចក្ដីសង្ខេបខ្លីអំពីអ្វីដែលអ្នកអាននឹងរៀនពីសៀវភៅ PDF នេះ..."
+
+msgid "Publish immediately on the public library"
+msgstr "ផ្សព្វផ្សាយភ្លាមៗក្នុងបណ្ណាល័យសាធារណៈ"
+
+msgid "PDF Book File (.pdf)"
+msgstr "ឯកសារសៀវភៅ PDF (.pdf)"
+
+msgid "Cover Image"
+msgstr "រូបភាពគម្រប"
+
+msgid "Required PNG, JPG, or WebP cover image (up to 10 MB)."
+msgstr "ត្រូវការរូបភាពគម្រប PNG, JPG ឬ WebP (រហូតដល់ 10 MB)។"
+
+msgid "PDF format only, up to 100 MB."
+msgstr "ទម្រង់ PDF ប៉ុណ្ណោះ រហូតដល់ 100 MB។"
+
+msgid "— Uncategorized —"
+msgstr "— មិនមានប្រភេទ —"
+
+msgid "e.g., Software Engineering"
+msgstr "ឧ. វិស្វកម្មសូហ្វវែរ"
+
+msgid "Published year"
+msgstr "ឆ្នាំបោះពុម្ព"
+
+msgid "Page count"
+msgstr "ចំនួនទំព័រ"
+
+msgid "e.g., Computer Science"
+msgstr "ឧ. វិទ្យាសាស្ត្រកុំព្យូទ័រ"
+
+msgid "Optional short description for this category"
+msgstr "ការពិពណ៌នាខ្លីអំពីប្រភេទនេះ (មិនចាំបាច់)"
+
+msgid "This account does not have staff permission to access the admin upload portal."
+msgstr "គណនីនេះមិនមានសិទ្ធិបុគ្គលិកដើម្បីចូលប្រើផ្ទាំងបញ្ចូលរបស់អ្នកគ្រប់គ្រងទេ។"
+
+msgid "You have been signed out of the admin portal."
+msgstr "អ្នកបានចាកចេញពីផ្ទាំងគ្រប់គ្រងហើយ។"
+
+msgid "Book \"%(title)s\" has been uploaded successfully."
+msgstr "បានបញ្ចូលសៀវភៅ \"%(title)s\" ដោយជោគជ័យ។"
+
+msgid "Book \"%(title)s\" has been updated."
+msgstr "បានធ្វើបច្ចុប្បន្នភាពសៀវភៅ \"%(title)s\"។"
+
+msgid "Edit \"%(title)s\""
+msgstr "កែសម្រួល \"%(title)s\""
+
+msgid "published"
+msgstr "បានផ្សព្វផ្សាយ"
+
+msgid "moved to drafts"
+msgstr "បានផ្លាស់ទៅសេចក្ដីព្រាង"
+
+msgid "Book \"%(title)s\" was %(state)s."
+msgstr "សៀវភៅ \"%(title)s\" %(state)s។"
+
+msgid "Book \"%(title)s\" and its files were deleted."
+msgstr "បានលុបសៀវភៅ \"%(title)s\" និងឯកសាររបស់វា។"
+
+msgid "Category \"%(name)s\" created."
+msgstr "បានបង្កើតប្រភេទ \"%(name)s\"។"
+
+msgid "Category \"%(name)s\" deleted."
+msgstr "បានលុបប្រភេទ \"%(name)s\"។"

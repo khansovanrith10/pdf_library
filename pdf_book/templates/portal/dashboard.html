@@ -1,0 +1,184 @@
+{% extends "portal/base_portal.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Admin Dashboard" %} — FolioVault{% endblock %}
+
+{% block portal_content %}
+<div class="catalog-toolbar" style="margin-block-end: 1.25rem;">
+  <div>
+    <h1 style="margin: 0; font-family: var(--font-serif);">{% trans "PDF Book Admin Dashboard" %}</h1>
+    <p class="field-hint" style="margin: 0.2rem 0 0;">
+      {% trans "Upload new PDF books, manage visibility, and track reader downloads." %}
+    </p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'portal:upload' %}">+ {% trans "Upload New PDF Book" %}</a>
+</div>
+
+<section class="stats-grid" aria-label="{% trans 'Library statistics' %}">
+  <div class="stat-card">
+    <p class="stat-card__label">{% trans "Total Books" %}</p>
+    <p class="stat-card__value">{{ stats.total_books }}</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-card__label">{% trans "Published" %}</p>
+    <p class="stat-card__value">{{ stats.published_books }}</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-card__label">{% trans "Drafts" %}</p>
+    <p class="stat-card__value">{{ stats.draft_books }}</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-card__label">{% trans "Total Downloads" %}</p>
+    <p class="stat-card__value">{{ stats.total_downloads }}</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-card__label">{% trans "PDF Storage" %}</p>
+    <p class="stat-card__value">{{ stats.total_storage }}</p>
+  </div>
+</section>
+
+<section class="panel" style="margin-block-end: 1.5rem;" aria-label="{% trans 'Filter uploaded books' %}">
+  <search>
+    <form class="search-bar" action="{% url 'portal:dashboard' %}" method="get">
+      <div class="field search-bar__input-wrap">
+        <label for="portal-search">{% trans "Search uploaded books" %}</label>
+        <input
+          type="search"
+          id="portal-search"
+          name="q"
+          value="{{ query }}"
+          placeholder="{% trans 'Title, author, or category...' %}"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+        >
+      </div>
+
+      <div class="field search-bar__sort-wrap">
+        <label for="portal-status">{% trans "Status" %}</label>
+        <select id="portal-status" name="status">
+          <option value="all" {% if status_filter == 'all' %}selected{% endif %}>{% trans "All statuses" %}</option>
+          <option value="published" {% if status_filter == 'published' %}selected{% endif %}>{% trans "Published" %}</option>
+          <option value="draft" {% if status_filter == 'draft' %}selected{% endif %}>{% trans "Drafts" %}</option>
+        </select>
+      </div>
+
+      <div class="field search-bar__sort-wrap">
+        <label for="portal-category">{% trans "Category" %}</label>
+        <select id="portal-category" name="category">
+          <option value="">{% trans "All categories" %}</option>
+          {% for cat in categories %}
+            <option value="{{ cat.slug }}" {% if category_slug == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <button class="btn btn-primary" type="submit">{% trans "Filter" %}</button>
+      {% if query or status_filter != 'all' or category_slug %}
+        <a class="btn btn-outline" href="{% url 'portal:dashboard' %}">{% trans "Reset" %}</a>
+      {% endif %}
+    </form>
+  </search>
+</section>
+
+{% if books %}
+  <div tabindex="0" role="region" aria-labelledby="books-table-caption" class="table-wrapper">
+    <table class="data-table data-table--books">
+      <caption id="books-table-caption">{% trans "Uploaded PDF Books" %} ({{ page_obj.paginator.count }})</caption>
+      <thead>
+        <tr>
+          <th scope="col">{% trans "Title" %}</th>
+          <th scope="col">{% trans "Author" %}</th>
+          <th scope="col">{% trans "Category" %}</th>
+          <th scope="col">{% trans "File Size" %}</th>
+          <th scope="col">{% trans "Downloads" %}</th>
+          <th scope="col">{% trans "Status" %}</th>
+          <th scope="col">{% trans "Actions" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for book in books %}
+          <tr>
+            <th scope="row">
+              <a href="{{ book.get_absolute_url }}">{{ book.title }}</a>
+            </th>
+            <td data-label="{% trans 'Author' %}">{{ book.author }}</td>
+            <td data-label="{% trans 'Category' %}">{% if book.category %}{{ book.category.name }}{% else %}{% trans "Uncategorized" %}{% endif %}</td>
+            <td data-label="{% trans 'File Size' %}">{{ book.file_size_display }}</td>
+            <td data-label="{% trans 'Downloads' %}">{{ book.download_count }}</td>
+            <td data-label="{% trans 'Status' %}">
+              {% if book.is_published %}
+                <span class="badge badge--published">{% trans "Published" %}</span>
+              {% else %}
+                <span class="badge badge--draft">{% trans "Draft" %}</span>
+              {% endif %}
+            </td>
+            <td data-label="{% trans 'Actions' %}">
+              <div class="table-actions">
+                <a class="btn btn-outline btn-sm" href="{% url 'portal:edit' book.pk %}">{% trans "Edit" %}</a>
+                <form action="{% url 'portal:toggle_publish' book.pk %}" method="post">
+                  {% csrf_token %}
+                  <button class="btn btn-outline btn-sm" type="submit">
+                    {% if book.is_published %}{% trans "Unpublish" %}{% else %}{% trans "Publish" %}{% endif %}
+                  </button>
+                </form>
+                <button
+                  class="btn btn-danger btn-sm"
+                  type="button"
+                  data-delete-trigger
+                  data-delete-url="{% url 'portal:delete' book.pk %}"
+                  data-delete-name="{{ book.title }}"
+                >
+                  {% trans "Delete" %}
+                </button>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="pagination" aria-label="{% trans 'Dashboard pagination' %}">
+      {% if page_obj.has_previous %}
+        <a
+          class="btn btn-outline btn-sm"
+          href="?page={{ page_obj.previous_page_number }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}{% if status_filter != 'all' %}&amp;status={{ status_filter|urlencode }}{% endif %}{% if category_slug %}&amp;category={{ category_slug|urlencode }}{% endif %}"
+        >
+          {% trans "Previous" %}
+        </a>
+      {% endif %}
+      <span class="pill">{% blocktrans with current=page_obj.number total=page_obj.paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktrans %}</span>
+      {% if page_obj.has_next %}
+        <a
+          class="btn btn-outline btn-sm"
+          href="?page={{ page_obj.next_page_number }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}{% if status_filter != 'all' %}&amp;status={{ status_filter|urlencode }}{% endif %}{% if category_slug %}&amp;category={{ category_slug|urlencode }}{% endif %}"
+        >
+          {% trans "Next" %}
+        </a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <div class="empty-state">
+    <h2>{% trans "No PDF books match your filters" %}</h2>
+    <p>{% trans "Upload your first PDF book to make it available for reading and downloading." %}</p>
+    <a class="btn btn-primary" href="{% url 'portal:upload' %}">{% trans "Upload PDF Book" %}</a>
+  </div>
+{% endif %}
+
+<dialog id="delete-confirm-dialog" aria-labelledby="delete-dialog-title" closedby="closerequest">
+  <h1 id="delete-dialog-title" class="dialog-title">{% trans "Delete PDF book?" %}</h1>
+  <p class="dialog-body">
+    {% trans "This will permanently remove" %} <strong id="delete-target-name">{% trans "this book" %}</strong> {% trans "and its stored PDF file. This action cannot be undone." %}
+  </p>
+  <form id="delete-confirm-form" method="post" action="">
+    {% csrf_token %}
+    <div class="dialog-actions">
+      <button id="delete-cancel-btn" class="btn btn-outline" type="button" autofocus>{% trans "Cancel" %}</button>
+      <button class="btn btn-danger" type="submit">{% trans "Delete permanently" %}</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}

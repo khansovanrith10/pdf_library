@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Admin Portal Sign In" %} — FolioVault{% endblock %}
+
+{% block content %}
+<section class="panel form-narrow" aria-labelledby="login-heading">
+  <p class="hero-eyebrow">{% trans "Admin Upload Interface" %}</p>
+  <h1 id="login-heading" style="margin-block-start: 0;">{% trans "Sign in to Manage PDF Books" %}</h1>
+  <p class="field-hint" style="margin-block-end: 1.5rem;">
+    {% trans "Use a staff or superuser account to upload, edit, and publish PDF books." %}
+  </p>
+
+  {% if form.non_field_errors %}
+    <div class="error-summary" role="alert" style="margin-block-end: 1.25rem;">
+      <h2>{% trans "Sign in failed" %}</h2>
+      {{ form.non_field_errors }}
+    </div>
+  {% endif %}
+
+  <form class="form-stack" action="{% url 'portal:login' %}" method="post">
+    {% csrf_token %}
+    {% if next %}
+      <input type="hidden" name="next" value="{{ next }}">
+    {% endif %}
+
+    <div class="field">
+      <label for="{{ form.username.id_for_label }}">{% trans "Username" %}</label>
+      {{ form.username }}
+      {% if form.username.errors %}
+        <div class="field-error">{{ form.username.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="field">
+      <label for="{{ form.password.id_for_label }}">{% trans "Password" %}</label>
+      <div class="password-wrap">
+        {{ form.password }}
+        <button
+          id="toggle-password"
+          class="btn btn-outline"
+          type="button"
+          aria-pressed="false"
+          aria-label="{% trans 'Show password' %}"
+          data-show-label="{% trans 'Show' %}"
+          data-hide-label="{% trans 'Hide' %}"
+          data-show-aria-label="{% trans 'Show password' %}"
+          data-hide-aria-label="{% trans 'Hide password' %}"
+        >
+          {% trans "Show" %}
+        </button>
+      </div>
+      {% if form.password.errors %}
+        <div class="field-error">{{ form.password.errors }}</div>
+      {% endif %}
+    </div>
+
+    <button class="btn btn-primary" type="submit">{% trans "Sign in to Admin Portal" %}</button>
+  </form>
+</section>
+{% endblock %}

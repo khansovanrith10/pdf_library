@@ -1,0 +1,85 @@
+{% extends "portal/base_portal.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Manage Categories" %} — FolioVault Admin{% endblock %}
+
+{% block portal_content %}
+<div class="field-row-2" style="align-items: start; gap: 1.5rem;">
+  <section class="panel" aria-labelledby="add-cat-heading">
+    <h1 id="add-cat-heading" style="margin-block-start: 0; font-family: var(--font-serif);">{% trans "Add Category" %}</h1>
+    <form class="form-stack" method="post" action="{% url 'portal:categories' %}">
+      {% csrf_token %}
+      <div class="field">
+        <label for="{{ form.name.id_for_label }}">{% trans "Category Name" %} <span aria-hidden="true">*</span></label>
+        {{ form.name }}
+        {% if form.name.errors %}
+          <div class="field-error">{{ form.name.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.description.id_for_label }}">{% trans "Description" %}</label>
+        {{ form.description }}
+        {% if form.description.errors %}
+          <div class="field-error">{{ form.description.errors }}</div>
+        {% endif %}
+      </div>
+
+      <button class="btn btn-primary" type="submit">{% trans "Create Category" %}</button>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="cat-list-heading">
+    <h2 id="cat-list-heading" style="margin-block-start: 0; font-family: var(--font-serif);">{% trans "Existing Categories" %}</h2>
+    {% if categories %}
+      <div tabindex="0" role="region" aria-labelledby="cat-table-caption" class="table-wrapper">
+        <table class="data-table">
+          <caption id="cat-table-caption">{% trans "Book Categories" %} ({{ categories|length }})</caption>
+          <thead>
+            <tr>
+              <th scope="col">{% trans "Name" %}</th>
+              <th scope="col">{% trans "Books" %}</th>
+              <th scope="col">{% trans "Action" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for cat in categories %}
+              <tr>
+                <th scope="row">{{ cat.name }}</th>
+                <td>{{ cat.book_count }}</td>
+                <td>
+                  <button
+                    class="btn btn-danger btn-sm"
+                    type="button"
+                    data-delete-trigger
+                    data-delete-url="{% url 'portal:category_delete' cat.pk %}"
+                    data-delete-name="{{ cat.name }}"
+                  >
+                    {% trans "Delete" %}
+                  </button>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="field-hint">{% trans "No categories yet. Create one using the form or while uploading a PDF book." %}</p>
+    {% endif %}
+  </section>
+</div>
+
+<dialog id="delete-confirm-dialog" aria-labelledby="delete-dialog-title" closedby="closerequest">
+  <h1 id="delete-dialog-title" class="dialog-title">{% trans "Delete category?" %}</h1>
+  <p class="dialog-body">
+    {% trans "Delete category" %} <strong id="delete-target-name">{% trans "this category" %}</strong>? {% trans "Books currently in this category will remain available as Uncategorized." %}
+  </p>
+  <form id="delete-confirm-form" method="post" action="">
+    {% csrf_token %}
+    <div class="dialog-actions">
+      <button id="delete-cancel-btn" class="btn btn-outline" type="button" autofocus>{% trans "Cancel" %}</button>
+      <button class="btn btn-danger" type="submit">{% trans "Delete category" %}</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
