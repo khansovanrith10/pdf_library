@@ -422,3 +422,19 @@ class AdminPortalViewsTests(TempMediaMixin, TestCase):
         )
         self.assertEqual(del_resp.status_code, 200)
         self.assertFalse(Category.objects.filter(pk=cat.pk).exists())
+
+
+@override_settings(DEBUG=False)
+class ProductionMediaTests(TempMediaMixin, TestCase):
+    def test_cover_is_served_but_pdf_path_is_not_public(self):
+        book = Book.objects.create(
+            title='Guide',
+            author='A',
+            pdf_file=make_pdf_upload(),
+            cover_image=make_cover_upload(),
+        )
+
+        self.assertEqual(self.client.get(book.cover_image.url).status_code, 200)
+        self.assertEqual(self.client.get(book.pdf_file.url).status_code, 404)
+        preview = reverse('library:book_preview', args=[book.slug])
+        self.assertEqual(self.client.get(preview).status_code, 200)
