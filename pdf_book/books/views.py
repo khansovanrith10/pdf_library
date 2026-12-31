@@ -4,8 +4,25 @@ from django.core.paginator import Paginator
 from django.db.models import Count, F, Q
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, render
+from django.utils import timezone
 
-from .models import Book, Category
+from .models import Book, Category, DailyPageView
+
+
+def _record_page_view(request, *, page_key, book=None):
+    """Increment a daily aggregate without recording visitor identity."""
+    if request.method != 'GET' or request.user.is_staff:
+        return
+
+    page_view, created = DailyPageView.objects.get_or_create(
+        view_date=timezone.localdate(),
+        page_key=page_key,
+        defaults={'book': book, 'view_count': 1},
+    )
+    if not created:
+        DailyPageView.objects.filter(pk=page_view.pk).update(
+            view_count=F('view_count') + 1,
+        )
 
 
 def _get_accessible_book(request, slug):
@@ -75,7 +92,7 @@ def home(request):
     )
     total_published = Book.objects.filter(is_published=True).count()
 
-    return render(
+    response = render(
         request,
         'books/home.html',
         {
@@ -88,6 +105,31 @@ def home(request):
             'total_published': total_published,
         },
     )
+    _record_page_view(request, page_key='home')
+    return response
+
+
+def favorites(request):
+    """Show published books selected in this browser's local favorites list."""
+    requested_ids = []
+    seen_ids = set()
+    for value in request.GET.get('ids', '').split(','):
+        if value.isascii() and value.isdecimal() and len(value) <= 20:
+            book_id = int(value)
+            if book_id not in seen_ids:
+                requested_ids.append(book_id)
+                seen_ids.add(book_id)
+
+    books_by_id = {}
+    for offset in range(0, len(requested_ids), 500):
+        books = Book.objects.filter(
+            pk__in=requested_ids[offset:offset + 500],
+            is_published=True,
+        ).select_related('category')
+        books_by_id.update((book.pk, book) for book in books)
+
+    ordered_books = [books_by_id[book_id] for book_id in requested_ids if book_id in books_by_id]
+    return render(request, 'books/favorites.html', {'books': ordered_books})
 
 
 def book_detail(request, slug):
@@ -101,7 +143,7 @@ def book_detail(request, slug):
             .select_related('category')[:4]
         )
 
-    return render(
+    response = render(
         request,
         'books/book_detail.html',
         {
@@ -109,6 +151,8 @@ def book_detail(request, slug):
             'related_books': related_books,
         },
     )
+    _record_page_view(request, page_key=f'book:{book.pk}', book=book)
+    return response
 
 
 def book_download(request, slug):

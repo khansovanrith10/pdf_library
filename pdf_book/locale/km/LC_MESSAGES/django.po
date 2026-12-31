@@ -14,6 +14,9 @@ msgstr "ម៉ឺនុយចម្បង"
 msgid "Browse Books"
 msgstr "រកមើលសៀវភៅ"
 
+msgid "My Favorites"
+msgstr "សៀវភៅដែលខ្ញុំចូលចិត្ត"
+
 msgid "Admin Portal"
 msgstr "ផ្ទាំងគ្រប់គ្រង"
 
@@ -280,6 +283,48 @@ msgstr "ចំនួនទាញយកសរុប"
 
 msgid "PDF Storage"
 msgstr "ទំហំផ្ទុក PDF"
+
+msgid "Page views today"
+msgstr "ចំនួនមើលទំព័រថ្ងៃនេះ"
+
+msgid "Page views (last 30 days)"
+msgstr "ចំនួនមើលទំព័រ (៣០ ថ្ងៃចុងក្រោយ)"
+
+msgid "Most viewed books (last 30 days)"
+msgstr "សៀវភៅដែលមានអ្នកមើលច្រើនបំផុត (៣០ ថ្ងៃចុងក្រោយ)"
+
+msgid "Book"
+msgstr "សៀវភៅ"
+
+msgid "Views"
+msgstr "ចំនួនមើល"
+
+msgid "No book views have been recorded in the last 30 days."
+msgstr "មិនទាន់មានការមើលសៀវភៅក្នុងរយៈពេល ៣០ ថ្ងៃចុងក្រោយទេ។"
+
+msgid "Add to favorites"
+msgstr "បន្ថែមទៅចំណូលចិត្ត"
+
+msgid "Remove from favorites"
+msgstr "ដកចេញពីចំណូលចិត្ត"
+
+msgid "Added to favorites."
+msgstr "បានបន្ថែមទៅចំណូលចិត្ត។"
+
+msgid "Removed from favorites."
+msgstr "បានដកចេញពីចំណូលចិត្ត។"
+
+msgid "Favorites could not be saved in this browser."
+msgstr "មិនអាចរក្សាទុកចំណូលចិត្តក្នុងកម្មវិធីរុករកនេះបានទេ។"
+
+msgid "Your bookmarked books are saved only in this browser."
+msgstr "សៀវភៅដែលអ្នកបានរក្សាទុក នឹងមានតែនៅក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ។"
+
+msgid "No favorite books yet"
+msgstr "មិនទាន់មានសៀវភៅដែលអ្នកចូលចិត្តទេ"
+
+msgid "Use the bookmark icon on a book card to save it here."
+msgstr "ចុចរូបសញ្ញាចំណាំនៅលើកាតសៀវភៅ ដើម្បីរក្សាទុកវានៅទីនេះ។"
 
 msgid "Filter uploaded books"
 msgstr "ត្រងសៀវភៅដែលបានបញ្ចូល"

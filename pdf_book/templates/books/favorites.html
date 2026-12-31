@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "My Favorites" %} — FolioVault{% endblock %}
+
+{% block content %}
+<section data-favorites-page aria-labelledby="favorites-heading">
+  <header class="section-heading">
+    <h1 id="favorites-heading">{% trans "My Favorites" %}</h1>
+    <p>{% trans "Your bookmarked books are saved only in this browser." %}</p>
+  </header>
+
+  <p
+    id="favorite-status"
+    class="favorite-status"
+    data-error-message="{% trans 'Favorites could not be saved in this browser.' %}"
+    role="status"
+    aria-live="polite"
+    hidden
+  ></p>
+
+  <div class="book-grid" data-favorites-list {% if not books %}hidden{% endif %}>
+    {% for book in books %}
+      {% include "books/_book_card.html" with book=book %}
+    {% endfor %}
+  </div>
+
+  <div class="empty-state" data-favorites-empty {% if books %}hidden{% endif %}>
+    <h2>{% trans "No favorite books yet" %}</h2>
+    <p>{% trans "Use the bookmark icon on a book card to save it here." %}</p>
+    <a class="btn btn-primary" href="{% url 'library:home' %}">{% trans "Browse Books" %}</a>
+  </div>
+</section>
+{% endblock %}

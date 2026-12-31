@@ -32,9 +32,46 @@
     <p class="stat-card__value">{{ stats.total_downloads }}</p>
   </div>
   <div class="stat-card">
+    <p class="stat-card__label">{% trans "Page views today" %}</p>
+    <p class="stat-card__value">{{ stats.today_page_views }}</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-card__label">{% trans "Page views (last 30 days)" %}</p>
+    <p class="stat-card__value">{{ stats.last_30_days_page_views }}</p>
+  </div>
+  <div class="stat-card">
     <p class="stat-card__label">{% trans "PDF Storage" %}</p>
     <p class="stat-card__value">{{ stats.total_storage }}</p>
   </div>
+</section>
+
+<section class="panel" style="margin-block-end: 1.5rem;" aria-labelledby="top-viewed-books-heading">
+  <h2 id="top-viewed-books-heading">{% trans "Most viewed books (last 30 days)" %}</h2>
+  {% if top_viewed_books %}
+    <div class="table-wrapper">
+      <table class="data-table data-table--views">
+        <caption class="visually-hidden">{% trans "Most viewed books (last 30 days)" %}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{% trans "Book" %}</th>
+            <th scope="col">{% trans "Views" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in top_viewed_books %}
+            <tr>
+              <th scope="row">
+                <a href="{% url 'library:book_detail' item.book__slug %}">{{ item.book__title }}</a>
+              </th>
+              <td data-label="{% trans 'Views' %}">{{ item.view_count }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>{% trans "No book views have been recorded in the last 30 days." %}</p>
+  {% endif %}
 </section>
 
 <section class="panel" style="margin-block-end: 1.5rem;" aria-label="{% trans 'Filter uploaded books' %}">

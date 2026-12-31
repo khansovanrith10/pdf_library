@@ -8,6 +8,133 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const favoriteStorageKey = 'foliovault:favorites:v1';
+  const favoriteButtons = document.querySelectorAll('[data-favorite-toggle]');
+  const favoriteLink = document.querySelector('[data-favorites-link]');
+  const favoriteCount = document.querySelector('[data-favorite-count]');
+  const favoriteStatus = document.getElementById('favorite-status');
+  const favoritesPage = document.querySelector('[data-favorites-page]');
+  let favoriteIds = new Set();
+  let canUseFavorites = true;
+
+  if (favoriteButtons.length > 0 || favoriteLink || favoritesPage) {
+    try {
+      const storedFavorites = window.localStorage.getItem(favoriteStorageKey);
+      const parsedFavorites = storedFavorites ? JSON.parse(storedFavorites) : [];
+      if (!Array.isArray(parsedFavorites) || parsedFavorites.some((id) => typeof id !== 'string')) {
+        throw new TypeError('Saved favorites must be an array of book IDs.');
+      }
+      favoriteIds = new Set(parsedFavorites);
+    } catch (error) {
+      canUseFavorites = false;
+      console.error('Unable to load saved favorites.', error);
+      favoriteButtons.forEach((button) => {
+        button.disabled = true;
+      });
+      if (favoriteStatus) {
+        favoriteStatus.textContent = favoriteButtons.length > 0
+          ? favoriteButtons[0].dataset.errorMessage
+          : favoriteStatus.dataset.errorMessage;
+        favoriteStatus.hidden = false;
+      }
+    }
+
+    const updateFavoriteNavigation = () => {
+      if (favoriteCount) {
+        favoriteCount.textContent = String(favoriteIds.size);
+      }
+      if (favoriteLink) {
+        const favoriteUrl = new URL(favoriteLink.href);
+        if (favoriteIds.size > 0) {
+          favoriteUrl.searchParams.set('ids', [...favoriteIds].join(','));
+        } else {
+          favoriteUrl.searchParams.delete('ids');
+        }
+        favoriteLink.href = `${favoriteUrl.pathname}${favoriteUrl.search}${favoriteUrl.hash}`;
+      }
+    };
+
+    const updateFavoritesPage = () => {
+      if (!favoritesPage) {
+        return;
+      }
+
+      const favoritesList = favoritesPage.querySelector('[data-favorites-list]');
+      const emptyState = favoritesPage.querySelector('[data-favorites-empty]');
+      if (!favoritesList) {
+        return;
+      }
+
+      favoritesList.querySelectorAll('.book-card[data-book-id]').forEach((card) => {
+        if (!favoriteIds.has(card.dataset.bookId)) {
+          card.remove();
+        }
+      });
+
+      const hasFavorites = favoritesList.querySelector('.book-card') !== null;
+      favoritesList.hidden = !hasFavorites;
+      if (emptyState) {
+        emptyState.hidden = hasFavorites;
+      }
+    };
+
+    updateFavoriteNavigation();
+
+    if (canUseFavorites) {
+      const updateFavoriteButton = (button) => {
+        const isFavorite = favoriteIds.has(button.dataset.bookId);
+        button.setAttribute('aria-pressed', String(isFavorite));
+        button.setAttribute(
+          'aria-label',
+          isFavorite ? button.dataset.removeLabel : button.dataset.addLabel,
+        );
+      };
+
+      favoriteButtons.forEach((button) => {
+        updateFavoriteButton(button);
+        button.addEventListener('click', () => {
+          const nextFavoriteIds = new Set(favoriteIds);
+          const wasFavorite = nextFavoriteIds.has(button.dataset.bookId);
+          if (wasFavorite) {
+            nextFavoriteIds.delete(button.dataset.bookId);
+          } else {
+            nextFavoriteIds.add(button.dataset.bookId);
+          }
+
+          try {
+            window.localStorage.setItem(
+              favoriteStorageKey,
+              JSON.stringify([...nextFavoriteIds]),
+            );
+          } catch (error) {
+            console.error('Unable to save favorites.', error);
+            if (favoriteStatus) {
+              favoriteStatus.textContent = button.dataset.errorMessage;
+              favoriteStatus.hidden = false;
+            }
+            return;
+          }
+
+          favoriteIds = nextFavoriteIds;
+          updateFavoriteButton(button);
+          updateFavoriteNavigation();
+          if (favoriteStatus) {
+            favoriteStatus.textContent = wasFavorite
+              ? button.dataset.removedMessage
+              : button.dataset.addedMessage;
+            favoriteStatus.hidden = false;
+          }
+          if (wasFavorite && favoritesPage) {
+            button.closest('.book-card').remove();
+            updateFavoritesPage();
+          }
+        });
+      });
+
+      updateFavoritesPage();
+    }
+  }
+
   // 1. Delete confirmation modal (<dialog>)
   const deleteDialog = document.getElementById('delete-confirm-dialog');
   if (deleteDialog) {

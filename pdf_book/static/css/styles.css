@@ -204,6 +204,39 @@ a:hover {
  background-color: #176bc1;
   color: white;
 }
+
+.btn-favorites {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-favorites:hover,
+.btn-favorites[aria-current="page"] {
+  border-color: #e8b84a;
+  background: #fff5d8;
+  color: #754600;
+}
+
+.favorite-count {
+  display: inline-grid;
+  min-inline-size: 1.4rem;
+  block-size: 1.4rem;
+  place-items: center;
+  padding-inline: 0.2rem;
+  border-radius: 999px;
+  background: #f1eee7;
+  font-size: 0.8rem;
+}
+
 .btn-admin{
   display: inline-flex;
   align-items: center;
@@ -456,6 +489,7 @@ a:hover {
 }
 
 .book-card {
+  position: relative;
   grid-row: span 4;
   display: grid;
   grid-template-rows: auto auto 1fr auto;
@@ -472,6 +506,55 @@ a:hover {
 .book-card:hover {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-md);
+}
+
+.favorite-toggle {
+  position: absolute;
+  inset-block-start: 0.6rem;
+  inset-inline-end: 0.6rem;
+  z-index: 2;
+  display: grid;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(216 210 197 / 0.9);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.94);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+.favorite-toggle svg {
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.favorite-toggle[aria-pressed="true"] {
+  border-color: #e8b84a;
+  background: #fff5d8;
+  color: #a15c00;
+}
+
+.favorite-toggle[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+.favorite-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.favorite-status:not([hidden]) {
+  margin: 0 0 0.75rem;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
 }
 
 .book-card__cover,
@@ -1004,6 +1087,15 @@ a:hover {
   .data-table--books td[data-label]::before {
     content: attr(data-label) ": ";
     font-weight: 600;
+  }
+
+  .data-table--views td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+  }
+
+  .data-table--views tbody th {
+    position: static;
   }
 
   .data-table--books td:nth-child(7)::before {

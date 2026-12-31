@@ -1,5 +1,6 @@
 """Staff-only admin portal views for uploading, editing, and managing PDF books."""
 
+from datetime import timedelta
 from functools import wraps
 
 from django.contrib import messages
@@ -10,12 +11,13 @@ from django.core.paginator import Paginator
 from django.db.models import Count, Q, Sum
 from django.http import HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from .forms import BookUploadForm, CategoryForm
-from .models import Book, Category
+from .models import Book, Category, DailyPageView
 
 
 def staff_required(view_func):
@@ -139,6 +141,28 @@ def dashboard(request):
         'total_storage': _format_bytes(aggregates['total_bytes'] or 0),
     }
 
+    today = timezone.localdate()
+    last_30_days_start = today - timedelta(days=29)
+    page_view_aggregates = DailyPageView.objects.filter(
+        view_date__gte=last_30_days_start,
+    ).aggregate(
+        today_page_views=Sum('view_count', filter=Q(view_date=today)),
+        last_30_days_page_views=Sum('view_count'),
+    )
+    stats.update({
+        'today_page_views': page_view_aggregates['today_page_views'] or 0,
+        'last_30_days_page_views': page_view_aggregates['last_30_days_page_views'] or 0,
+    })
+    top_viewed_books = (
+        DailyPageView.objects.filter(
+            view_date__gte=last_30_days_start,
+            book__isnull=False,
+        )
+        .values('book__title', 'book__slug')
+        .annotate(view_count=Sum('view_count'))
+        .order_by('-view_count', 'book__title')[:5]
+    )
+
     return render(
         request,
         'portal/dashboard.html',
@@ -146,6 +170,7 @@ def dashboard(request):
             'page_obj': page_obj,
             'books': page_obj.object_list,
             'stats': stats,
+            'top_viewed_books': top_viewed_books,
             'categories': Category.objects.order_by('name'),
             'query': query,
             'status_filter': status_filter,

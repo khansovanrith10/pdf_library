@@ -124,6 +124,30 @@ class Book(models.Model):
         return f'{self.title} — {self.author}'
 
 
+class DailyPageView(models.Model):
+    """Aggregate public page views by date and page without storing visitor identity."""
+
+    view_date = models.DateField(db_index=True)
+    page_key = models.CharField(max_length=100)
+    book = models.ForeignKey(
+        Book,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='daily_page_views',
+    )
+    view_count = models.PositiveBigIntegerField(default=0)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['view_date', 'page_key'],
+                name='daily_page_view_unique_day_key',
+            ),
+        ]
+        ordering = ['-view_date', '-view_count']
+
+
 @receiver(post_delete, sender=Book)
 def delete_book_files_on_remove(sender, instance, **kwargs):
     """Remove stored PDF and cover image files from media storage when a Book is deleted."""

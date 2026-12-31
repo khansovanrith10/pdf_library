@@ -1,0 +1,72 @@
+{% load i18n %}
+<article class="book-card" data-book-id="{{ book.pk }}">
+  {% if book.cover_image %}
+    <img src="{{ book.cover_image.url }}" alt="{% blocktrans with title=book.title %}Cover of {{ title }}{% endblocktrans %}">
+  {% else %}
+    <div class="media book-card__cover book-cover-fallback" aria-hidden="true">
+      <span class="book-cover-fallback__badge">{% trans "PDF BOOK" %}</span>
+      <span class="book-cover-fallback__title">{{ book.title }}</span>
+      <span class="book-cover-fallback__author">{{ book.author }}</span>
+    </div>
+  {% endif %}
+
+  <button
+    class="favorite-toggle"
+    type="button"
+    data-favorite-toggle
+    data-book-id="{{ book.pk }}"
+    data-add-label="{% trans 'Add to favorites' %}"
+    data-remove-label="{% trans 'Remove from favorites' %}"
+    data-added-message="{% trans 'Added to favorites.' %}"
+    data-removed-message="{% trans 'Removed from favorites.' %}"
+    data-error-message="{% trans 'Favorites could not be saved in this browser.' %}"
+    aria-label="{% trans 'Add to favorites' %}"
+    aria-pressed="false"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M7 4.5h10A1.5 1.5 0 0 1 18.5 6v14L12 16l-6.5 4V6A1.5 1.5 0 0 1 7 4.5Z"></path>
+    </svg>
+  </button>
+
+  <header class="book-card__header">
+    {% if book.category %}
+      <span class="book-card__category">{{ book.category.name }}</span>
+    {% endif %}
+    <h2 class="book-card__title">
+      <a href="{{ book.get_absolute_url }}">{{ book.title }}</a>
+    </h2>
+    <p class="book-card__author">{% trans "by" %} {{ book.author }}</p>
+  </header>
+
+  <div class="book-card__content">
+    <p class="book-card__desc">
+      {% if book.description %}
+        {{ book.description }}
+      {% else %}
+        {% trans "Available for online preview and instant PDF download." %}
+      {% endif %}
+    </p>
+    <div class="book-card__meta">
+      <span>{{ book.file_size_display }}</span>
+      {% if book.page_count %}
+        <span>&middot; {{ book.page_count }} {% trans "pages" %}</span>
+      {% endif %}
+      <span>&middot; {{ book.download_count }} {% trans "downloads" %}</span>
+    </div>
+  </div>
+
+  <footer class="book-card__footer">
+    <a class="btn btn-outline btn-sm" href="{{ book.get_absolute_url }}">
+      <span class="book-card__desktop-action">{% trans "Check & Preview" %}</span>
+      <span class="book-card__mobile-action">{% trans "Read" %}</span>
+    </a>
+    <a
+      class="btn btn-primary btn-sm"
+      href="{% url 'library:book_download' book.slug %}"
+      download="{{ book.pdf_filename }}"
+    >
+      <span class="book-card__desktop-download">{% trans "Download PDF" %}</span>
+      <span class="book-card__mobile-download">{% trans "Download" %}</span>
+    </a>
+  </footer>
+</article>

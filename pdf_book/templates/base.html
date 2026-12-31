@@ -23,9 +23,18 @@
         <a
           class="btn-browser"
           href="{% url 'library:home' %}"
-          {% if request.resolver_match.namespace == 'library' %}aria-current="page"{% endif %}
+          {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}
         >
           {% trans "Browse Books" %}
+        </a>
+
+        <a
+          class="btn-favorites"
+          href="{% url 'library:favorites' %}"
+          data-favorites-link
+          {% if request.resolver_match.url_name == 'favorites' %}aria-current="page"{% endif %}
+        >
+          {% trans "My Favorites" %} <span class="favorite-count" data-favorite-count>0</span>
         </a>
 
         {% if user.is_authenticated and user.is_staff %}

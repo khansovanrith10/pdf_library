@@ -2,6 +2,7 @@
 
 import shutil
 import tempfile
+from datetime import timedelta
 from io import BytesIO
 
 from django.contrib.auth import get_user_model
@@ -9,9 +10,10 @@ from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 from PIL import Image
 
-from .models import Book, Category
+from .models import Book, Category, DailyPageView
 from .validators import validate_pdf_file
 
 User = get_user_model()
@@ -113,6 +115,9 @@ class PublicLibraryViewsTests(TempMediaMixin, TestCase):
         resp = self.client.get(reverse('library:home'))
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, '/static/images/math-logo.jpg')
+        self.assertContains(resp, 'data-favorite-toggle')
+        self.assertContains(resp, f'data-book-id="{self.published_book.pk}"')
+        self.assertContains(resp, reverse('library:favorites'))
         self.assertContains(resp, 'Django Deep Dive')
         self.assertContains(resp, 'Typography Basics')
         self.assertNotContains(resp, 'Secret Draft')
@@ -124,6 +129,53 @@ class PublicLibraryViewsTests(TempMediaMixin, TestCase):
         cat_resp = self.client.get(reverse('library:home'), {'category': self.cat_prog.slug})
         self.assertContains(cat_resp, 'Django Deep Dive')
         self.assertNotContains(cat_resp, 'Typography Basics')
+
+    def test_favorites_page_shows_only_requested_published_books(self):
+        response = self.client.get(
+            reverse('library:favorites'),
+            {'ids': f'{self.second_book.pk},invalid,{self.published_book.pk},{self.draft_book.pk}'},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Typography Basics')
+        self.assertContains(response, 'Django Deep Dive')
+        self.assertNotContains(response, 'Secret Draft')
+        self.assertLess(
+            response.content.index(b'Typography Basics'),
+            response.content.index(b'Django Deep Dive'),
+        )
+
+    def test_favorites_page_shows_empty_state_without_saved_ids(self):
+        response = self.client.get(reverse('library:favorites'))
+
+        self.assertContains(response, 'data-favorites-empty')
+        self.assertContains(response, reverse('library:home'))
+
+    def test_public_page_views_are_aggregated_and_staff_views_are_excluded(self):
+        detail_url = reverse('library:book_detail', kwargs={'slug': self.published_book.slug})
+        self.client.get(reverse('library:home'))
+        self.client.get(reverse('library:home'))
+        self.client.get(detail_url)
+
+        today = timezone.localdate()
+        home_views = DailyPageView.objects.get(view_date=today, page_key='home')
+        book_views = DailyPageView.objects.get(
+            view_date=today,
+            page_key=f'book:{self.published_book.pk}',
+        )
+        self.assertEqual(home_views.view_count, 2)
+        self.assertEqual(book_views.view_count, 1)
+        self.assertEqual(DailyPageView.objects.count(), 2)
+
+        staff = User.objects.create_user(username='viewer', password='Password123!', is_staff=True)
+        self.client.force_login(staff)
+        self.client.get(reverse('library:home'))
+        self.client.get(detail_url)
+
+        home_views.refresh_from_db()
+        book_views.refresh_from_db()
+        self.assertEqual(home_views.view_count, 2)
+        self.assertEqual(book_views.view_count, 1)
 
     @override_settings(ALLOWED_HOSTS=['lightweight-workforce-roommate-workflow.trycloudflare.com'])
     def test_cloudflare_tunnel_host_is_allowed(self):
@@ -230,6 +282,38 @@ class AdminPortalViewsTests(TempMediaMixin, TestCase):
         dashboard_resp = self.client.get(reverse('portal:dashboard'))
         self.assertContains(dashboard_resp, 'សៀវភៅសរុប')
 
+    def test_dashboard_shows_recent_page_views_and_top_viewed_books(self):
+        book = Book.objects.create(
+            title='Most Viewed Guide',
+            author='Reader',
+            pdf_file=make_pdf_upload('most-viewed.pdf'),
+        )
+        today = timezone.localdate()
+        DailyPageView.objects.create(view_date=today, page_key='home', view_count=5)
+        DailyPageView.objects.create(
+            view_date=today,
+            page_key=f'book:{book.pk}',
+            book=book,
+            view_count=3,
+        )
+        DailyPageView.objects.create(
+            view_date=today - timedelta(days=30),
+            page_key='book:old',
+            book=book,
+            view_count=20,
+        )
+        self.client.force_login(self.staff_user)
+
+        response = self.client.get(reverse('portal:dashboard'))
+
+        self.assertEqual(response.context['stats']['today_page_views'], 8)
+        self.assertEqual(response.context['stats']['last_30_days_page_views'], 8)
+        self.assertEqual(
+            list(response.context['top_viewed_books']),
+            [{'book__title': 'Most Viewed Guide', 'book__slug': book.slug, 'view_count': 3}],
+        )
+        self.assertContains(response, 'ចំនួនមើលទំព័រថ្ងៃនេះ')
+
     def test_staff_can_upload_edit_toggle_and_delete_pdf_book(self):
         self.client.force_login(self.staff_user)
 
@@ -311,6 +395,10 @@ class AdminPortalViewsTests(TempMediaMixin, TestCase):
 
     def test_book_upload_form_has_cover_image_file_input(self):
         self.client.force_login(self.staff_user)
+        self.client.post(
+            reverse('set_language'),
+            {'language': 'en', 'next': reverse('portal:upload')},
+        )
         response = self.client.get(reverse('portal:upload'))
 
         self.assertContains(response, 'id="cover-dropzone"')
