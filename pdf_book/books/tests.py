@@ -125,17 +125,20 @@ class PublicLibraryViewsTests(TempMediaMixin, TestCase):
         self.assertContains(cat_resp, 'Django Deep Dive')
         self.assertNotContains(cat_resp, 'Typography Basics')
 
+    @override_settings(ALLOWED_HOSTS=['lightweight-workforce-roommate-workflow.trycloudflare.com'])
     def test_cloudflare_tunnel_host_is_allowed(self):
         response = self.client.get(
             reverse('library:home'),
-            HTTP_HOST='aaa-stores-survey-acute.trycloudflare.com',
+            HTTP_HOST='lightweight-workforce-roommate-workflow.trycloudflare.com',
         )
 
         self.assertEqual(response.status_code, 200)
 
     def test_language_switch_translates_page_and_remembers_choice(self):
         home_url = reverse('library:home')
-        self.assertContains(self.client.get(home_url), 'Browse Books')
+        default_resp = self.client.get(home_url, HTTP_ACCEPT_LANGUAGE='en-US,en;q=0.9')
+        self.assertContains(default_resp, 'lang="km"')
+        self.assertContains(default_resp, 'រកមើលសៀវភៅ')
 
         switch_resp = self.client.post(
             reverse('set_language'),
@@ -158,7 +161,7 @@ class PublicLibraryViewsTests(TempMediaMixin, TestCase):
             reverse('set_language'),
             {'language': 'en', 'next': home_url},
         )
-        english_resp = self.client.get(home_url)
+        english_resp = self.client.get(home_url, HTTP_ACCEPT_LANGUAGE='km-KH,km;q=0.9')
         self.assertContains(english_resp, 'lang="en"')
         self.assertContains(english_resp, 'Browse Books')
 

@@ -21,7 +21,7 @@
 
       <nav class="site-nav" aria-label="{% trans 'Primary navigation' %}">
         <a
-          class="nav-link"
+          class="btn-browser"
           href="{% url 'library:home' %}"
           {% if request.resolver_match.namespace == 'library' %}aria-current="page"{% endif %}
         >
@@ -30,7 +30,7 @@
 
         {% if user.is_authenticated and user.is_staff %}
           <a
-            class="nav-link nav-link--portal"
+            class=" btn-admin btn-admin--portal"
             href="{% url 'portal:dashboard' %}"
             {% if request.resolver_match.namespace == 'portal' %}aria-current="page"{% endif %}
           >
@@ -38,7 +38,7 @@
           </a>
         {% else %}
           <a
-            class="nav-link nav-link--portal"
+            class="btn-admin btn-admin--portal"
             href="{% url 'portal:login' %}"
           >
             {% trans "Admin Upload Login" %}

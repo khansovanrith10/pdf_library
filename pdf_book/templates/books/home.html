@@ -121,14 +121,16 @@
 
         <footer class="book-card__footer">
           <a class="btn btn-outline btn-sm" href="{{ book.get_absolute_url }}">
-            {% trans "Check & Preview" %}
+            <span class="book-card__desktop-action">{% trans "Check & Preview" %}</span>
+            <span class="book-card__mobile-action">{% trans "Read" %}</span>
           </a>
           <a
             class="btn btn-primary btn-sm"
             href="{% url 'library:book_download' book.slug %}"
             download="{{ book.pdf_filename }}"
           >
-            {% trans "Download PDF" %}
+            <span class="book-card__desktop-download">{% trans "Download PDF" %}</span>
+            <span class="book-card__mobile-download">{% trans "Download" %}</span>
           </a>
         </footer>
       </article>
